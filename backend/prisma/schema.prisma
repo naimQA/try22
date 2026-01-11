@@ -1,0 +1,54 @@
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../src/generated/prisma"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}
+
+model CompanyEmployee {
+  id           String     @id @default(uuid())
+  first_name   String
+  last_name    String
+  full_name    String     @default("")
+  email        String     @unique
+  phone        String?
+  departmentId String
+  role         String
+  salary       Int
+  hireDate     DateTime   @map("hireDate")
+  status       Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  department   Department @relation(fields: [departmentId], references: [id])
+
+  @@index([departmentId])
+  @@index([email])
+  @@map("employees")
+}
+
+model Department {
+  id          String            @id @default(uuid())
+  name        String            @unique
+  description String?
+  color       String
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  employees   CompanyEmployee[]
+
+  @@map("departments")
+}
