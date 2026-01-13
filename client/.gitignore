@@ -1,44 +1,44 @@
-# Dépendances
-node_modules/
+# # Dépendances
+# node_modules/
 
-# Builds / Next
-.next/
-out/
+# # Builds / Next
+# .next/
+# out/
 
-# Production
-build/
-dist/
+# # Production
+# build/
+# dist/
 
-# Env files
-.env
-.env.local
-.env.development
-.env.production
+# # Env files
+# .env
+# .env.local
+# .env.development
+# .env.production
 
-# Logs
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
-*.log
+# # Logs
+# npm-debug.log*
+# yarn-debug.log*
+# pnpm-debug.log*
+# *.log
 
-# IDE / Editeurs
-.vscode/
+# # IDE / Editeurs
+# .vscode/
 
-# Docker (pour éviter que le Dockerfile soit utilisé dans le contexte Build, sauf si tu en as vraiment besoin)
-.dockerignore
+# # Docker (pour éviter que le Dockerfile soit utilisé dans le contexte Build, sauf si tu en as vraiment besoin)
+# .dockerignore
 
-# Typescript
-*.tsbuildinfo
-next-env.d.ts
+# # Typescript
+# *.tsbuildinfo
+# next-env.d.ts
 
-# Coverage
-coverage/
+# # Coverage
+# coverage/
 
-# Fichiers inutiles
-*.md
-.DS_Store
+# # Fichiers inutiles
+# *.md
+# .DS_Store
 
-# Partage/Dossier inutile dans build Docker
-shared/
+# # Partage/Dossier inutile dans build Docker
+# shared/
 
-.babelrc
+# .babelrc

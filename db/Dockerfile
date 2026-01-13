@@ -1,2 +1,2 @@
-FROM postgres:15
-COPY employeedb_dump.sql /docker-entrypoint-initdb.d/employeedb_dump.sql
+FROM postgres:17
+COPY ems_backup_text.sql /docker-entrypoint-initdb.d/01_init.sql
