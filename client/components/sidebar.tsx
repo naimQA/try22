@@ -37,7 +37,7 @@ export function Sidebar() {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
             <Users className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="text-lg font-semibold text-foreground">EMS</span>
+          <span className="text-lg font-semibold text-foreground">Talantops</span>
         </div>
       </div>
 

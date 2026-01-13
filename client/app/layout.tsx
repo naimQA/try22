@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "AGE System",
+  title: "Tanlentops",
   description: "Employee management system application",
 };
 

@@ -1,65 +1,65 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const BACKEND_URL = process.env.BACKEND_API_URL;
+const BACKEND_URL = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:5000";
 
 async function proxyRequest(
-  request: NextRequest,
+  req: NextRequest,
   path: string[],
-  method: string,
-) {
-  console.log("DEBUG PROXY - BACKEND_URL utilisé :", BACKEND_URL);
-  console.log("DEBUG PROXY - Chemin appelé :", path.join("/"));
-  if (!BACKEND_URL) {
-    return NextResponse.json(
-      { error: "BACKEND_API_URL not configured" },
-      { status: 500 },
-    );
-  }
-
+  method: string
+): Promise<NextResponse> {
   try {
-    const searchParams = request.nextUrl.searchParams.toString();
-    const url = `${BACKEND_URL}/${path.join("/")}${
-      searchParams ? `?${searchParams}` : ""
-    }`;
+    console.log("DEBUG PROXY - BACKEND_URL utilisé :", BACKEND_URL);
+    console.log("DEBUG PROXY - Chemin appelé :", path.join("/"));
 
-    const headers: HeadersInit = {};
-    const authHeader = request.headers.get("authorization");
-    const contentType = request.headers.get("content-type");
+    const targetUrl = `${BACKEND_URL}/api/${path.join("/")}`;
+    console.log("DEBUG PROXY - URL complète :", targetUrl);
 
-    if (authHeader) headers["Authorization"] = authHeader;
-    if (contentType) headers["Content-Type"] = contentType;
+    const body = method !== "GET" ? await req.text() : undefined;
 
-    const body =
-      method === "GET" || method === "DELETE"
-        ? undefined
-        : await request.text();
-
-    const response = await fetch(url, {
+    const response = await fetch(targetUrl, {
       method,
-      headers,
+      headers: {
+        "Content-Type": "application/json",
+        ...(req.headers.get("authorization") && {
+          Authorization: req.headers.get("authorization")!,
+        }),
+      },
       body,
     });
 
-    return new NextResponse(response.body, {
+    const data = await response.text();
+
+    return new NextResponse(data, {
       status: response.status,
-      headers: response.headers,
+      headers: {
+        "Content-Type": "application/json",
+      },
     });
   } catch (error) {
-    console.error("[Proxy Error]", error);
+    console.error("Erreur proxy:", error);
     return NextResponse.json(
-      { error: "Backend connection failed" },
-      { status: 502 },
+      { error: "Erreur de connexion au backend" },
+      { status: 500 }
     );
   }
 }
 
-export const GET = (req: NextRequest, ctx: any) =>
-  proxyRequest(req, ctx.params.path, "GET");
-export const POST = (req: NextRequest, ctx: any) =>
-  proxyRequest(req, ctx.params.path, "POST");
-export const PUT = (req: NextRequest, ctx: any) =>
-  proxyRequest(req, ctx.params.path, "PUT");
-export const DELETE = (req: NextRequest, ctx: any) =>
-  proxyRequest(req, ctx.params.path, "DELETE");
-export const PATCH = (req: NextRequest, ctx: any) =>
-  proxyRequest(req, ctx.params.path, "PATCH");
+export const GET = async (req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) => {
+  const params = await ctx.params;
+  return proxyRequest(req, params.path, "GET");
+};
+
+export const POST = async (req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) => {
+  const params = await ctx.params;
+  return proxyRequest(req, params.path, "POST");
+};
+
+export const PUT = async (req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) => {
+  const params = await ctx.params;
+  return proxyRequest(req, params.path, "PUT");
+};
+
+export const DELETE = async (req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) => {
+  const params = await ctx.params;
+  return proxyRequest(req, params.path, "DELETE");
+};

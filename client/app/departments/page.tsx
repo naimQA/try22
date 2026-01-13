@@ -129,7 +129,7 @@ export default function DepartmentsPage() {
               </p>
               <button
                 onClick={handleAddNew}
-                className="mt-4 flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                className="mt-4 flex it-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 <Plus className="h-5 w-5" />
                 Add Department
@@ -142,7 +142,7 @@ export default function DepartmentsPage() {
                   key={department.id}
                   className="rounded-xl border border-border bg-card p-6 transition-shadow hover:shadow-lg"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex it-start justify-between">
                     <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
                       <Building2 className="h-6 w-6 text-primary" />
                     </div>

@@ -75,7 +75,7 @@ export default function DashboardPage() {
           {/* Stats Cards */}
           <div className="mb-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-xl border border-border bg-card p-6">
-              <div className="flex items-center justify-between">
+              <div className="flex it-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">
                     Total Employees
@@ -114,7 +114,7 @@ export default function DashboardPage() {
             </div>
 
             <div className="rounded-xl border border-border bg-card p-6">
-              <div className="flex items-center justify-between">
+              <div className="flex it-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">
                     Active Employees
